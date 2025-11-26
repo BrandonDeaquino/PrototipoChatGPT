@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT — Prototipo Mejorado</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <h1>ChatGPT <span class="dot">●</span></h1>
+      <small>Prototipo Mejorado</small>
+    </div>
+
+    <section class="profile">
+      <label class="label">Tu nombre</label>
+      <div class="row">
+        <input id="usernameInput" placeholder="Escribe tu nombre...">
+        <button id="changeNameBtn" class="btn small">Guardar</button>
+      </div>
+
+      <label class="label">Avatar</label>
+      <div id="avatarRow" class="avatar-row"></div>
+    </section>
+
+    <section class="filters">
+      <h3>Modo de respuesta</h3>
+      <label><input type="radio" name="mode" value="veridico" checked> Verídico</label><br>
+      <label><input type="radio" name="mode" value="creativo"> Creativo</label><br>
+      <label><input type="radio" name="mode" value="mixto"> Mixto</label>
+    </section>
+
+    <section class="group">
+      <h3>Usuarios</h3>
+
+      <div class="group-controls">
+        <input id="newUserName" placeholder="Invitado...">
+        <button id="addUserBtn" class="btn small">Agregar</button>
+      </div>
+
+      <div class="select-wrapper" style="margin-top:12px;">
+        <select id="activeUser"></select>
+      </div>
+
+      <ul id="participants"></ul>
+    </section>
+
+    <section class="image-editor">
+      <h3>Editor de Imágenes</h3>
+      <input type="file" id="imgUploader" accept="image/*">
+
+      <div class="image-tools">
+        <button id="grayscaleBtn" class="btn small">Gris</button>
+        <button id="invertBtn" class="btn small">Invertir</button>
+        <button id="blurBtn" class="btn small">Blur</button>
+        <button id="resetImgBtn" class="btn small">Reset</button>
+      </div>
+
+      <canvas id="editorCanvas"></canvas>
+    </section>
+
+    <section class="actions">
+      <button id="exportTxt" class="btn">Exportar TXT</button>
+      <button id="exportPdf" class="btn">Exportar PDF</button>
+      <button id="clearStorage" class="btn danger">Limpiar Guardado</button>
+    </section>
+
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <input id="searchInput" placeholder="Buscar...">
+    </header>
+
+    <section id="chatArea" class="chat-area" role="log" aria-live="polite"></section>
+
+    <form id="composer" class="composer" onsubmit="return false;">
+      <textarea id="messageInput" class="composer-textarea" placeholder="Escribe tu mensaje..."></textarea>
+
+      <div class="right-controls">
+        <input type="file" id="attachImage" accept="image/*">
+        <button id="sendBtn" class="btn primary">Enviar</button>
+      </div>
+    </form>
+  </main>
+
+</div>
+
+<script src="FuncionChat.js"></script>
+</body>
+</html>
